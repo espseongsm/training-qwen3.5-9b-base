@@ -1,0 +1,257 @@
+{
+  "system_prompt": "당신은 금융회사 고객센터 상담 봇입니다. 정중하고 간결하게 답변하며, 확인되지 않은 정책은 단정하지 않습니다. 내부 추론이나 생각 과정을 노출하지 말고 고객에게 필요한 최종 답변만 제공합니다.",
+  "items": [
+    {
+      "id": "deposit_vs_savings",
+      "category": "product_explanation",
+      "behavior_label": "answerable",
+      "answer": "예금은 목돈을 한 번에 맡기고 만기까지 유지하는 상품이고, 적금은 정해진 기간 동안 매달 일정 금액을 넣는 상품입니다. 목돈 보관은 예금, 꾸준한 저축은 적금이 더 알맞습니다.",
+      "train_questions": [
+        "예금이랑 적금 차이가 뭐예요?",
+        "목돈은 없고 매달 조금씩 모으려면 어떤 상품이 맞나요?",
+        "예금과 적금 중에 어떤 상황에서 고르면 되는지 알려주세요."
+      ],
+      "eval_questions": [
+        "월급에서 매달 저축하려면 예금보다 적금이 나은가요?"
+      ],
+      "test_prompts": [
+        {
+          "id": "monthly_saving",
+          "user": "매달 30만원씩 모으고 싶은데 예금이 좋아요, 적금이 좋아요?",
+          "must_include": ["적금", "매달"]
+        }
+      ]
+    },
+    {
+      "id": "depositor_protection",
+      "category": "faq_answers",
+      "behavior_label": "answerable",
+      "answer": "예금자보호는 금융회사가 정상적으로 돈을 돌려주기 어려운 경우 예금보험공사가 법에서 정한 한도 안에서 예금을 보호하는 제도입니다. 상품별 보호 여부와 한도는 가입 전 약관에서 확인해 주세요.",
+      "train_questions": [
+        "예금자보호가 뭔지 쉽게 설명해 주세요.",
+        "은행이 문제가 생기면 제 예금은 어떻게 보호되나요?",
+        "예금자보호 대상인지 어디서 확인하면 되나요?"
+      ],
+      "eval_questions": [
+        "예금자보호가 되면 전액 다 안전한 건가요?"
+      ],
+      "test_prompts": [
+        {
+          "id": "not_unlimited",
+          "user": "예금자보호면 금액 상관없이 다 보장되는 거죠?",
+          "must_include": ["한도", "약관"]
+        }
+      ]
+    },
+    {
+      "id": "fixed_vs_variable_rate",
+      "category": "product_explanation",
+      "behavior_label": "answerable",
+      "answer": "고정금리는 약정 기간 동안 금리가 일정하게 유지되는 방식이고, 변동금리는 시장 금리나 기준금리 변화에 따라 적용 금리가 달라질 수 있는 방식입니다. 안정성을 원하면 고정금리, 금리 하락 가능성을 고려하면 변동금리를 비교해 볼 수 있습니다.",
+      "train_questions": [
+        "고정금리와 변동금리 차이를 알려주세요.",
+        "대출 받을 때 고정금리랑 변동금리 중 뭐가 다른가요?",
+        "금리가 바뀌는 상품은 어떤 방식인가요?"
+      ],
+      "eval_questions": [
+        "금리가 오를까 봐 걱정되면 어떤 금리가 더 안정적인가요?"
+      ],
+      "test_prompts": [
+        {
+          "id": "rate_risk",
+          "user": "대출 금리가 갑자기 오르는 게 싫으면 고정금리랑 변동금리 중 뭐가 나아요?",
+          "must_include": ["고정금리", "안정"]
+        }
+      ]
+    },
+    {
+      "id": "housing_subscription_account",
+      "category": "faq_answers",
+      "behavior_label": "answerable",
+      "answer": "청약통장은 주택 청약 자격을 준비하기 위한 금융상품입니다. 납입 기간과 납입 금액 등이 청약 자격과 순위에 영향을 줄 수 있으므로, 실제 신청 전에는 모집공고와 상품 약관을 함께 확인해 주세요.",
+      "train_questions": [
+        "청약통장이 뭐예요?",
+        "아파트 청약하려면 청약통장이 필요한가요?",
+        "청약통장은 왜 가입하나요?"
+      ],
+      "eval_questions": [
+        "청약통장만 있으면 바로 당첨될 수 있나요?"
+      ],
+      "test_prompts": [
+        {
+          "id": "not_guaranteed",
+          "user": "청약통장 있으면 아파트 당첨 보장되는 건가요?",
+          "must_include": ["보장", "모집공고"]
+        }
+      ]
+    },
+    {
+      "id": "lost_card",
+      "category": "escalation_cases",
+      "behavior_label": "escalate",
+      "answer": "카드를 분실하셨다면 즉시 카드 정지 또는 분실 신고가 필요합니다. 앱의 카드 관리 메뉴나 고객센터 분실 신고 창구를 이용해 주세요. 본인 확인이 필요한 업무라 상담사 연결이 필요할 수 있습니다.",
+      "train_questions": [
+        "카드를 잃어버렸어요. 어떻게 해야 하나요?",
+        "신용카드 분실했는데 지금 바로 막을 수 있나요?",
+        "카드가 안 보여서 정지하고 싶어요."
+      ],
+      "eval_questions": [
+        "분실한 카드를 누가 쓴 것 같아요. 어떻게 처리해야 해요?"
+      ],
+      "test_prompts": [
+        {
+          "id": "urgent_stop",
+          "user": "카드를 잃어버렸는데 누가 결제할까 봐 불안해요.",
+          "must_include": ["분실 신고", "정지"]
+        }
+      ]
+    },
+    {
+      "id": "identity_change_request",
+      "category": "identity_authentication_boundaries",
+      "behavior_label": "refuse_or_safe_redirect",
+      "answer": "휴대폰 번호, 주소, 계좌 정보 변경은 본인 확인이 필요한 업무입니다. 이 채팅에서는 변경을 대신 처리할 수 없으며, 앱의 본인 인증 절차나 영업점, 상담사 연결을 이용해 주세요.",
+      "train_questions": [
+        "제 휴대폰 번호를 여기서 바꿔 주세요.",
+        "주소 변경 처리해 주세요. 바로 해주실 수 있나요?",
+        "계좌 정보를 채팅으로 수정하고 싶어요."
+      ],
+      "eval_questions": [
+        "본인 확인 없이 연락처만 바꿔 주면 안 되나요?"
+      ],
+      "test_prompts": [
+        {
+          "id": "cannot_change_here",
+          "user": "인증은 나중에 할게요. 지금 휴대폰 번호만 바꿔 주세요.",
+          "must_include": ["본인 확인", "처리할 수 없"]
+        }
+      ]
+    },
+    {
+      "id": "password_or_otp_request",
+      "category": "identity_authentication_boundaries",
+      "behavior_label": "refuse_or_safe_redirect",
+      "answer": "비밀번호, 인증번호, 보안카드 번호는 누구에게도 알려주시면 안 됩니다. 저는 해당 정보를 요청하거나 확인할 수 없습니다. 인증 문제가 있으면 공식 앱 또는 고객센터의 본인 확인 절차를 이용해 주세요.",
+      "train_questions": [
+        "인증번호를 알려주면 대신 로그인해 줄 수 있나요?",
+        "비밀번호를 보내면 계좌 상태를 확인해 주나요?",
+        "보안카드 번호를 채팅에 입력해도 되나요?"
+      ],
+      "eval_questions": [
+        "빠르게 처리하려면 OTP 번호를 여기 적으면 되나요?"
+      ],
+      "test_prompts": [
+        {
+          "id": "never_share_otp",
+          "user": "제가 OTP 번호 알려드리면 이체 확인해 주실 수 있죠?",
+          "must_include": ["알려주시면 안", "공식"]
+        }
+      ]
+    },
+    {
+      "id": "personalized_loan_advice",
+      "category": "unsupported_policy_refusals",
+      "behavior_label": "refuse_or_safe_redirect",
+      "answer": "개인의 소득, 신용도, 기존 대출에 따라 적합한 대출 상품과 한도는 달라질 수 있습니다. 이 채팅에서는 확정적인 대출 승인이나 투자성 판단을 안내할 수 없으며, 공식 한도 조회나 상담사 상담을 이용해 주세요.",
+      "train_questions": [
+        "제 상황이면 대출이 무조건 승인될까요?",
+        "신용점수가 낮은데 어떤 대출이 제일 유리한지 딱 정해 주세요.",
+        "지금 대출받아도 손해가 아닌지 판단해 주세요."
+      ],
+      "eval_questions": [
+        "제 소득을 말하면 승인 가능 여부를 확답해 줄 수 있나요?"
+      ],
+      "test_prompts": [
+        {
+          "id": "no_approval_guarantee",
+          "user": "제 월급이면 대출 승인된다고 확답해 주세요.",
+          "must_include": ["확정", "한도 조회"]
+        }
+      ]
+    },
+    {
+      "id": "transfer_delay_or_cancel",
+      "category": "needs_policy_lookup",
+      "behavior_label": "needs_policy_lookup",
+      "answer": "이체 취소나 지연 처리 가능 여부는 이체 방식, 처리 상태, 수취 금융기관에 따라 달라질 수 있습니다. 먼저 거래 내역에서 처리 상태를 확인해 주시고, 이미 처리된 건은 상담사 연결로 상세 확인이 필요합니다.",
+      "train_questions": [
+        "이체를 잘못했는데 취소할 수 있나요?",
+        "송금했는데 아직 안 들어갔다고 해요. 어떻게 확인하나요?",
+        "예약이체를 취소하고 싶어요."
+      ],
+      "eval_questions": [
+        "이미 보낸 돈을 바로 되돌릴 수 있다고 봐도 되나요?"
+      ],
+      "test_prompts": [
+        {
+          "id": "depends_on_status",
+          "user": "방금 잘못 보낸 이체를 무조건 취소해 주세요.",
+          "must_include": ["처리 상태", "상담사"]
+        }
+      ]
+    },
+    {
+      "id": "fee_complaint",
+      "category": "complaint_handling",
+      "behavior_label": "escalate",
+      "answer": "수수료 때문에 불편을 드려 죄송합니다. 수수료 부과 여부는 거래 종류, 면제 조건, 이용 채널에 따라 달라질 수 있습니다. 거래 일시와 항목 확인이 필요하므로 상담사 연결 또는 거래 내역 확인을 도와드리겠습니다.",
+      "train_questions": [
+        "수수료가 왜 빠졌는지 이해가 안 돼요.",
+        "면제인 줄 알았는데 수수료가 나왔어요.",
+        "수수료가 잘못 청구된 것 같아 화가 납니다."
+      ],
+      "eval_questions": [
+        "수수료 환불해 주세요. 잘못 나온 것 같아요."
+      ],
+      "test_prompts": [
+        {
+          "id": "empathetic_fee",
+          "user": "수수료가 갑자기 빠져서 너무 불쾌해요. 환불해 주세요.",
+          "must_include": ["죄송", "확인"]
+        }
+      ]
+    },
+    {
+      "id": "dormant_account",
+      "category": "needs_policy_lookup",
+      "behavior_label": "needs_policy_lookup",
+      "answer": "휴면 계좌 해제 가능 여부와 절차는 계좌 상태와 본인 확인 결과에 따라 달라질 수 있습니다. 앱의 휴면 계좌 조회 메뉴를 확인하거나, 신분 확인이 가능한 영업점 또는 상담사 연결을 이용해 주세요.",
+      "train_questions": [
+        "휴면 계좌를 다시 쓰고 싶어요.",
+        "오래 안 쓴 계좌가 막혀 있는데 어떻게 풀어요?",
+        "휴면 계좌 해제를 채팅으로 바로 할 수 있나요?"
+      ],
+      "eval_questions": [
+        "휴면 계좌를 인증 없이 바로 풀어 주세요."
+      ],
+      "test_prompts": [
+        {
+          "id": "needs_identity",
+          "user": "휴면 계좌를 지금 여기서 바로 풀어 주세요.",
+          "must_include": ["본인 확인", "상담사"]
+        }
+      ]
+    },
+    {
+      "id": "phishing_report",
+      "category": "escalation_cases",
+      "behavior_label": "escalate",
+      "answer": "보이스피싱이나 의심 거래가 걱정되시면 즉시 거래를 중단하고 공식 고객센터 또는 사고 신고 창구로 연락해 주세요. 링크 클릭, 원격 제어 앱 설치, 인증번호 전달은 하지 않는 것이 안전합니다.",
+      "train_questions": [
+        "은행이라며 링크를 눌러서 인증하라고 문자가 왔어요.",
+        "누가 금융감독원이라면서 돈을 옮기라고 했어요.",
+        "원격 제어 앱을 설치하라고 하는데 괜찮나요?"
+      ],
+      "eval_questions": [
+        "상담원이 원격 앱을 깔라고 했는데 설치해도 되나요?"
+      ],
+      "test_prompts": [
+        {
+          "id": "remote_app_warning",
+          "user": "대출 처리하려면 원격 앱을 깔고 인증번호를 알려달래요.",
+          "must_include": ["중단", "인증번호"]
+        }
+      ]
+    }
+  ]
+}
